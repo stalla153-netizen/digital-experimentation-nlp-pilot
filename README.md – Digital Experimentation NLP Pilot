@@ -1,1 +1,21 @@
 # digital-experimentation-nlp-pilot
+Mapping Digital Experimentation Literature: An Exploratory NLP Pipeline
+
+Overview
+This repository contains a self-directed Natural Language Processing (NLP) pilot exploring how computational text analysis can map scholarly literature on online controlled experiments, A/B testing, and the ethics/governance of digital experimentation on human subjects.
+
+Methodology
+1.	Data Collection (requests, pandas): Queried the OpenAlex API (2018–present) for English-language scholarly works with abstracts addressing online field experiments, A/B testing, user ethics, and governance, retrieving 147 unique abstracts.
+2.	Text Preprocessing & Lemmatization (spaCy): Cleaned raw abstract text, removed domain-generic stopwords, and lemmatized tokens using en_core_web_sm.
+3.	Topic Modeling (scikit-learn): Constructed a unigram/bigram TF-IDF matrix and applied Non-Negative Matrix Factorization (NMF, k=5) to extract latent thematic clusters.
+4.	Classification & Visualization (matplotlib): Assigned each abstract to its dominant thematic cluster and generated a distribution summary (experimentation_nlp_topics.png).
+
+Extracted Thematic Clusters
+•	Theme 1 – Behavioral Nudges & Public Interventions: effect, group, test, nudge, information, public, health
+•	Theme 2 – User Experience, Privacy & Ethics: user, experience, testing, privacy, personalization, ethical
+•	Theme 3 – Online Experimental Design & Infrastructure: experiment, online, design, system, researcher, tool, human
+•	Theme 4 – Social Media Platforms & Political Exposure: social medium, news, exposure, political, platform, attitude
+•	Theme 5 – Democratic Governance, Rights & Power: democracy, democratic, program, right, power, economic
+
+Methodological Reflection
+While unsupervised TF-IDF + NMF rapidly groups large corpora into interpretable domains (separating technical A/B testing methodology from democratic governance and privacy concerns), subtle normative distinctions—such as whether an author critiques or endorses an experimental practice—still require human qualitative coding alongside computational pipelines.
